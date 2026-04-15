@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Peta - IPAS Kelas 5</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes pop { 0%{transform:scale(0.8);opacity:0} 100%{transform:scale(1);opacity:1} }
+    @keyframes shake { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-3deg)} 75%{transform:rotate(3deg)} }
+    .float-anim { animation: float 3s ease-in-out infinite; }
+    .pop-in { animation: pop 0.4s ease-out forwards; }
+    .shake-anim { animation: shake 0.5s ease-in-out; }
+    .card-hover { transition: all 0.3s; }
+    .card-hover:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+    .tab-btn { transition: all 0.25s; }
+    .tab-btn.active { transform: scale(1.05); }
+    .quiz-opt { transition: all 0.2s; cursor: pointer; }
+    .quiz-opt:hover { transform: scale(1.03); }
+    .quiz-opt.correct { background: #22c55e !important; color: white !important; border-color: #16a34a !important; }
+    .quiz-opt.wrong { background: #ef4444 !important; color: white !important; border-color: #dc2626 !important; }
+    .progress-fill { transition: width 0.6s ease; }
+    .star-earned { color: #facc15; filter: drop-shadow(0 0 4px rgba(250,204,21,0.6)); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: #FFF7ED;"><!-- HEADER -->
+   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #F97316, #FB923C, #FDBA74);">
+    <div class="absolute top-2 left-4 text-4xl float-anim" style="animation-delay:0s">
+     🌍
+    </div>
+    <div class="absolute top-3 right-6 text-3xl float-anim" style="animation-delay:1s">
+     🧭
+    </div>
+    <div class="absolute bottom-1 left-1/3 text-2xl float-anim" style="animation-delay:0.5s">
+     📍
+    </div>
+    <div class="px-4 py-6 text-center relative z-10">
+     <div class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-4 py-1 text-white text-xs font-bold mb-2 tracking-wide">
+      IPAS KELAS 5 SD
+     </div>
+     <h1 id="main-title" class="text-3xl md:text-4xl font-black text-white drop-shadow-lg">🗺️ Petualangan Peta</h1>
+     <p id="welcome-text" class="text-white/90 mt-1 font-semibold text-sm">Ayo belajar tentang peta bersama!</p><!-- Stars -->
+     <div id="star-bar" class="flex justify-center gap-1 mt-3"><span class="text-2xl" id="star1">⭐</span> <span class="text-2xl opacity-30" id="star2">⭐</span> <span class="text-2xl opacity-30" id="star3">⭐</span> <span class="text-2xl opacity-30" id="star4">⭐</span> <span class="text-2xl opacity-30" id="star5">⭐</span>
+     </div>
+     <div class="text-white/80 text-xs mt-1 font-bold">
+      Skor: <span id="score-display">0</span> / 50
+     </div>
+    </div>
+    <svg class="w-full" viewbox="0 0 1440 50" preserveaspectratio="none">
+     <path fill="#FFF7ED" d="M0,30 C360,60 1080,0 1440,30 L1440,50 L0,50 Z" />
+    </svg>
+   </header><!-- TABS -->
+   <nav class="flex justify-center gap-2 px-4 -mt-2 relative z-20 flex-wrap"><button onclick="switchTab('materi')" id="tab-materi" class="tab-btn active rounded-full px-4 py-2 text-sm font-bold shadow-md" style="background:#F97316;color:white;">📖 Materi</button> <button onclick="switchTab('komponen')" id="tab-komponen" class="tab-btn rounded-full px-4 py-2 text-sm font-bold shadow-md bg-white" style="color:#9a3412;">🧩 Komponen</button> <button onclick="switchTab('jenis')" id="tab-jenis" class="tab-btn rounded-full px-4 py-2 text-sm font-bold shadow-md bg-white" style="color:#9a3412;">🌐 Jenis Peta</button> <button onclick="switchTab('kuis')" id="tab-kuis" class="tab-btn rounded-full px-4 py-2 text-sm font-bold shadow-md bg-white" style="color:#9a3412;">🎯 Kuis</button>
+   </nav><!-- CONTENT -->
+   <main class="max-w-2xl mx-auto px-4 py-6 pb-16"><!-- MATERI -->
+    <section id="sec-materi" class="pop-in">
+     <div class="rounded-3xl p-5 shadow-lg mb-4" style="background:white;border:3px solid #FDBA74;">
+      <h2 class="text-xl font-black mb-3" style="color:#9a3412;">🗺️ Apa Itu Peta?</h2>
+      <p class="leading-relaxed text-gray-700 text-sm">Peta adalah <strong>gambar permukaan bumi</strong> yang dibuat pada bidang datar dengan <strong>skala tertentu</strong>. Peta membantu kita mengetahui letak suatu tempat, jarak, dan arah.</p>
+      <div class="mt-4 rounded-2xl p-4 flex items-start gap-3" style="background:#FFF7ED;"><span class="text-3xl">💡</span>
+       <div>
+        <p class="font-bold text-sm" style="color:#9a3412;">Tahukah Kamu?</p>
+        <p class="text-xs text-gray-600 mt-1">Peta pertama kali dibuat oleh orang Yunani kuno bernama <strong>Anaximander</strong> sekitar 2.500 tahun yang lalu! 🤯</p>
+       </div>
+      </div>
+     </div>
+     <div class="rounded-3xl p-5 shadow-lg mb-4" style="background:white;border:3px solid #FDBA74;">
+      <h2 class="text-xl font-black mb-3" style="color:#9a3412;">📏 Apa Itu Skala?</h2>
+      <p class="text-sm text-gray-700 leading-relaxed">Skala adalah <strong>perbandingan jarak pada peta</strong> dengan jarak sebenarnya di permukaan bumi.</p>
+      <div class="mt-3 rounded-2xl p-4 text-center" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">
+       <p class="text-lg font-black" style="color:#92400e;">1 : 100.000</p>
+       <p class="text-xs text-amber-800 mt-1">Artinya: 1 cm di peta = 100.000 cm (1 km) di dunia nyata!</p>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+       <div class="rounded-xl p-3 text-center" style="background:#ECFDF5;border:2px solid #86EFAC;">
+        <p class="text-2xl">🔢</p>
+        <p class="text-xs font-bold text-green-800">Skala Angka</p>
+        <p class="text-xs text-green-700">1 : 500.000</p>
+       </div>
+       <div class="rounded-xl p-3 text-center" style="background:#EFF6FF;border:2px solid #93C5FD;">
+        <p class="text-2xl">📏</p>
+        <p class="text-xs font-bold text-blue-800">Skala Garis</p>
+        <p class="text-xs text-blue-700">Garis dengan ukuran</p>
+       </div>
+      </div>
+     </div><button onclick="switchTab('komponen')" class="w-full rounded-2xl py-3 font-bold text-white shadow-lg card-hover" style="background:linear-gradient(135deg,#F97316,#FB923C);">Lanjut ke Komponen Peta ➡️</button>
+    </section><!-- KOMPONEN PETA -->
+    <section id="sec-komponen" class="hidden">
+     <h2 class="text-xl font-black mb-4 text-center" style="color:#9a3412;">🧩 Komponen-Komponen Peta</h2>
+     <div id="komponen-cards" class="grid gap-3">
+     </div><button onclick="switchTab('jenis')" class="w-full mt-4 rounded-2xl py-3 font-bold text-white shadow-lg card-hover" style="background:linear-gradient(135deg,#F97316,#FB923C);">Lanjut ke Jenis Peta ➡️</button>
+    </section><!-- JENIS PETA -->
+    <section id="sec-jenis" class="hidden">
+     <h2 class="text-xl font-black mb-4 text-center" style="color:#9a3412;">🌐 Jenis-Jenis Peta</h2>
+     <div id="jenis-cards" class="grid gap-3"></div><button onclick="switchTab('kuis')" class="w-full mt-4 rounded-2xl py-3 font-bold text-white shadow-lg card-hover" style="background:linear-gradient(135deg,#F97316,#FB923C);">Yuk Kuis! 🎯</button>
+    </section><!-- KUIS -->
+    <section id="sec-kuis" class="hidden">
+     <div class="text-center mb-4">
+      <h2 class="text-xl font-black" style="color:#9a3412;">🎯 Kuis Petualangan Peta</h2>
+      <p class="text-xs text-gray-500 mt-1">Jawab pertanyaan dan kumpulkan bintang!</p>
+      <div class="mt-2 w-full rounded-full h-3 bg-orange-100 overflow-hidden">
+       <div id="quiz-progress" class="progress-fill h-full rounded-full" style="width:0%;background:linear-gradient(90deg,#F97316,#FACC15);"></div>
+      </div>
+      <p class="text-xs mt-1 font-bold" style="color:#9a3412;">Pertanyaan <span id="q-num">1</span> / 10</p>
+     </div>
+     <div id="quiz-area"></div>
+     <div id="quiz-result" class="hidden text-center pop-in">
+      <div class="rounded-3xl p-6 shadow-lg" style="background:white;border:3px solid #FDBA74;">
+       <p class="text-5xl mb-3" id="result-emoji">🎉</p>
+       <h3 class="text-2xl font-black" style="color:#9a3412;" id="result-title">Hebat!</h3>
+       <p class="text-gray-600 mt-2 text-sm" id="result-msg"></p>
+       <div class="flex justify-center gap-1 mt-3" id="result-stars"></div><button onclick="resetQuiz()" class="mt-4 rounded-2xl px-6 py-3 font-bold text-white shadow-lg card-hover" style="background:linear-gradient(135deg,#F97316,#FB923C);">🔄 Main Lagi</button>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+// Data
+const komponenData = [
+  { emoji:'📌', title:'Judul Peta', desc:'Menunjukkan isi atau tema peta.', color:'#FEF3C7', border:'#FCD34D' },
+  { emoji:'🧭', title:'Mata Angin', desc:'Menunjukkan arah utara, selatan, timur, barat.', color:'#DBEAFE', border:'#93C5FD' },
+  { emoji:'📏', title:'Skala', desc:'Perbandingan jarak peta dengan jarak sebenarnya.', color:'#DCFCE7', border:'#86EFAC' },
+  { emoji:'🎨', title:'Legenda / Keterangan', desc:'Simbol-simbol yang digunakan dalam peta.', color:'#FCE7F3', border:'#F9A8D4' },
+  { emoji:'📐', title:'Garis Astronomis', desc:'Garis lintang dan garis bujur pada peta.', color:'#E0E7FF', border:'#A5B4FC' },
+  { emoji:'🖼️', title:'Garis Tepi', desc:'Batas pinggir peta.', color:'#FEE2E2', border:'#FCA5A5' },
+  { emoji:'📅', title:'Tahun Pembuatan', desc:'Kapan peta dibuat atau diperbarui.', color:'#F3E8FF', border:'#D8B4FE' },
+  { emoji:'🏢', title:'Sumber Peta', desc:'Siapa yang membuat peta.', color:'#CCFBF1', border:'#5EEAD4' },
+];
+
+const jenisData = [
+  { emoji:'🗾', title:'Peta Umum', desc:'Menggambarkan kenampakan umum permukaan bumi (sungai, gunung, kota).', color:'#DBEAFE', border:'#60A5FA' },
+  { emoji:'🌾', title:'Peta Tematik', desc:'Peta khusus dengan tema tertentu, misalnya peta persebaran hasil tambang.', color:'#DCFCE7', border:'#4ADE80' },
+  { emoji:'🏘️', title:'Peta Kadaster', desc:'Peta yang menunjukkan batas-batas kepemilikan tanah.', color:'#FEF3C7', border:'#FBBF24' },
+  { emoji:'⛰️', title:'Peta Topografi', desc:'Peta yang menunjukkan ketinggian dan bentuk permukaan bumi dengan garis kontur.', color:'#FCE7F3', border:'#F472B6' },
+];
+
+const quizData = [
+  { q:'Apa yang dimaksud dengan peta?', opts:['Gambar permukaan bumi pada bidang datar','Foto satelit','Lukisan pemandangan','Denah rumah'], ans:0 },
+  { q:'Apa fungsi mata angin pada peta?', opts:['Menghias peta','Menunjukkan arah','Menunjukkan skala','Menunjukkan judul'], ans:1 },
+  { q:'Skala 1 : 100.000 artinya...', opts:['1 cm = 1 m','1 cm = 10 km','1 cm = 1 km','1 cm = 100 km'], ans:2 },
+  { q:'Legenda pada peta berisi...', opts:['Nama pembuat peta','Keterangan simbol-simbol','Tahun pembuatan','Arah mata angin'], ans:1 },
+  { q:'Peta yang menunjukkan tema tertentu disebut...', opts:['Peta umum','Peta kadaster','Peta tematik','Peta topografi'], ans:2 },
+  { q:'Garis lintang dan bujur pada peta disebut...', opts:['Garis tepi','Garis kontur','Garis astronomis','Garis skala'], ans:2 },
+  { q:'Peta topografi menunjukkan...', opts:['Batas tanah','Ketinggian permukaan bumi','Persebaran penduduk','Hasil tambang'], ans:1 },
+  { q:'Arah matahari terbit ditunjukkan oleh...', opts:['Utara','Selatan','Timur','Barat'], ans:2 },
+  { q:'Komponen yang menunjukkan batas pinggir peta adalah...', opts:['Legenda','Garis tepi','Skala','Judul'], ans:1 },
+  { q:'Siapa pembuat peta pertama di dunia?', opts:['Ptolemaeus','Columbus','Anaximander','Magellan'], ans:2 },
+];
+
+let currentTab = 'materi';
+let quizIndex = 0;
+let score = 0;
+let answered = false;
+
+// Render komponen cards
+function renderKomponen() {
+  const c = document.getElementById('komponen-cards');
+  c.innerHTML = komponenData.map((k,i) => `
+    <div class="card-hover rounded-2xl p-4 flex items-start gap-3 pop-in" style="background:${k.color};border:2px solid ${k.border};animation-delay:${i*0.05}s">
+      <span class="text-3xl">${k.emoji}</span>
+      <div><p class="font-bold text-sm" style="color:#1e293b;">${k.title}</p><p class="text-xs text-gray-600 mt-1">${k.desc}</p></div>
+    </div>
+  `).join('');
+}
+
+function renderJenis() {
+  const c = document.getElementById('jenis-cards');
+  c.innerHTML = jenisData.map((j,i) => `
+    <div class="card-hover rounded-2xl p-4 pop-in" style="background:${j.color};border:2px solid ${j.border};animation-delay:${i*0.05}s">
+      <div class="flex items-center gap-2 mb-2"><span class="text-3xl">${j.emoji}</span><p class="font-bold" style="color:#1e293b;">${j.title}</p></div>
+      <p class="text-xs text-gray-600">${j.desc}</p>
+    </div>
+  `).join('');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('[id^="sec-"]').forEach(s => s.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.style.background='white'; b.style.color='#9a3412'; });
+  const btn = document.getElementById('tab-'+tab);
+  btn.classList.add('active'); btn.style.background='#F97316'; btn.style.color='white';
+  const sec = document.getElementById('sec-'+tab);
+  sec.classList.remove('hidden');
+  sec.classList.remove('pop-in');
+  void sec.offsetWidth;
+  sec.classList.add('pop-in');
+  currentTab = tab;
+  if(tab==='kuis' && quizIndex < quizData.length) renderQuiz();
+}
+
+function renderQuiz() {
+  if(quizIndex >= quizData.length) { showResult(); return; }
+  const q = quizData[quizIndex];
+  answered = false;
+  document.getElementById('q-num').textContent = quizIndex+1;
+  document.getElementById('quiz-progress').style.width = ((quizIndex)/quizData.length*100)+'%';
+  const area = document.getElementById('quiz-area');
+  area.innerHTML = `
+    <div class="rounded-3xl p-5 shadow-lg pop-in" style="background:white;border:3px solid #FDBA74;">
+      <p class="font-bold text-sm mb-4" style="color:#1e293b;">${quizIndex+1}. ${q.q}</p>
+      <div class="grid gap-2">
+        ${q.opts.map((o,i) => `<div class="quiz-opt rounded-xl p-3 text-sm font-semibold" style="background:#FFF7ED;border:2px solid #FDBA74;color:#9a3412;" onclick="checkAnswer(${i},${q.ans},this)">${String.fromCharCode(65+i)}. ${o}</div>`).join('')}
+      </div>
+      <div id="feedback" class="mt-3 text-center text-sm font-bold hidden"></div>
+    </div>`;
+}
+
+function checkAnswer(sel, ans, el) {
+  if(answered) return;
+  answered = true;
+  const opts = document.querySelectorAll('.quiz-opt');
+  if(sel === ans) {
+    el.classList.add('correct');
+    score += 5;
+    document.getElementById('feedback').textContent = '✅ Benar! Keren! +5 poin';
+    document.getElementById('feedback').style.color = '#16a34a';
+  } else {
+    el.classList.add('wrong');
+    opts[ans].classList.add('correct');
+    document.getElementById('feedback').textContent = '❌ Belum tepat. Jawaban yang benar: ' + String.fromCharCode(65+ans);
+    document.getElementById('feedback').style.color = '#dc2626';
+  }
+  document.getElementById('feedback').classList.remove('hidden');
+  document.getElementById('score-display').textContent = score;
+  updateStars();
+  setTimeout(() => { quizIndex++; renderQuiz(); }, 1500);
+}
+
+function updateStars() {
+  for(let i=1;i<=5;i++) {
+    const s = document.getElementById('star'+i);
+    if(score >= i*10) { s.style.opacity='1'; s.classList.add('star-earned'); }
+    else { s.style.opacity='0.3'; s.classList.remove('star-earned'); }
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-area').classList.add('hidden');
+  document.getElementById('quiz-progress').style.width = '100%';
+  const r = document.getElementById('quiz-result');
+  r.classList.remove('hidden');
+  r.classList.add('pop-in');
+  const pct = score/50*100;
+  let emoji='🎉', title='Luar Biasa!', msg=`Kamu mendapat ${score} dari 50 poin!`;
+  if(pct<40){ emoji='😊'; title='Ayo Belajar Lagi!'; msg+=` Jangan menyerah ya!`; }
+  else if(pct<70){ emoji='👍'; title='Bagus!'; msg+=` Terus belajar ya!`; }
+  else if(pct<100){ emoji='🌟'; title='Hebat!'; msg+=` Hampir sempurna!`; }
+  else { msg+=` Sempurna! Kamu ahli peta! 🏆`; }
+  document.getElementById('result-emoji').textContent=emoji;
+  document.getElementById('result-title').textContent=title;
+  document.getElementById('result-msg').textContent=msg;
+  const stars = document.getElementById('result-stars');
+  let s='';
+  for(let i=0;i<5;i++) s += score>=((i+1)*10)?'<span class="text-3xl star-earned">⭐</span>':'<span class="text-3xl opacity-30">⭐</span>';
+  stars.innerHTML=s;
+}
+
+function resetQuiz() {
+  quizIndex=0; score=0; answered=false;
+  document.getElementById('score-display').textContent='0';
+  updateStars();
+  document.getElementById('quiz-result').classList.add('hidden');
+  document.getElementById('quiz-area').classList.remove('hidden');
+  renderQuiz();
+}
+
+// Init
+renderKomponen();
+renderJenis();
+renderQuiz();
+lucide.createIcons();
+
+// Element SDK
+const defaultConfig = {
+  app_title: 'Petualangan Peta',
+  welcome_text: 'Ayo belajar tentang peta bersama!',
+  background_color: '#FFF7ED',
+  surface_color: '#FFFFFF',
+  text_color: '#9a3412',
+  primary_action_color: '#F97316',
+  secondary_action_color: '#FB923C',
+  font_family: 'Nunito',
+  font_size: 14,
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const t = (k) => config[k] || defaultConfig[k];
+    document.getElementById('main-title').textContent = '🗺️ ' + t('app_title');
+    document.getElementById('welcome-text').textContent = t('welcome_text');
+    document.getElementById('app').style.background = t('background_color');
+    const font = t('font_family') + ', Nunito, sans-serif';
+    document.body.style.fontFamily = font;
+    const base = t('font_size');
+    document.querySelectorAll('p,span,div').forEach(e => { if(!e.closest('h1,h2,h3,button')) e.style.fontSize = base+'px'; });
+    document.querySelectorAll('h1').forEach(e => e.style.fontSize = base*2.2+'px');
+    document.querySelectorAll('h2').forEach(e => e.style.fontSize = base*1.4+'px');
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get:()=>config.background_color||defaultConfig.background_color, set:(v)=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})} },
+      { get:()=>config.surface_color||defaultConfig.surface_color, set:(v)=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})} },
+      { get:()=>config.text_color||defaultConfig.text_color, set:(v)=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})} },
+      { get:()=>config.primary_action_color||defaultConfig.primary_action_color, set:(v)=>{config.primary_action_color=v;window.elementSdk.setConfig({primary_action_color:v})} },
+      { get:()=>config.secondary_action_color||defaultConfig.secondary_action_color, set:(v)=>{config.secondary_action_color=v;window.elementSdk.setConfig({secondary_action_color:v})} },
+    ],
+    borderables: [],
+    fontEditable: { get:()=>config.font_family||defaultConfig.font_family, set:(v)=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})} },
+    fontSizeable: { get:()=>config.font_size||defaultConfig.font_size, set:(v)=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})} },
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['app_title', config.app_title || defaultConfig.app_title],
+    ['welcome_text', config.welcome_text || defaultConfig.welcome_text],
+  ])
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ec7432011708093',t:'MTc3NjIxNzQzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
